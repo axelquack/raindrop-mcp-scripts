@@ -7,6 +7,27 @@ Lead bot: Signe / Visibility: public / Default branch: main / Push: PR only
 <!-- BEGIN generated:role -->
 ## Role
 
+### Project
+
+Three Python scripts for bulk work on a Raindrop.io bookmark library. `raindrop_importer.py` imports `.webloc` files or Markdown links into Unsorted with the tag `imported`. `raindrop_cleanup.py` is an interactive four-step pass (themes, misplaced bookmarks, tags, broken links) and asks before each change. `raindrop_utils.py` is the shared library: stateless MCP calls, REST for collection fetches and full tag replacement, and an automatic split when `remove_tags` and `add_tags` are in one update. Python 3.10+ and `curl`. No third-party packages. Raindrop Pro is required for the MCP API and the AI tools. The rate limit is 120 requests per minute. The MCP endpoint needs no initialize handshake.
+
+`raindrop_utils.py` names `raindrop-bookmark-management.md`. That file is not in this repository. Do not add it.
+
+Live-infra rule (Axel, 2026-11-13): this agent works on repo files only. Never run `raindrop_cleanup.py`, `raindrop_importer.py`, or anything that calls the Raindrop API. Those scripts change bookmarks. Validate with `python -m py_compile` and offline lint only. Never open `.env`. Keep `.env.example`. No commands against hosts, devices, VMs, or containers.
+
+### This agent owns
+
+- `raindrop_cleanup.py`, `raindrop_importer.py`, and `raindrop_utils.py` as source.
+- The public docs and the repo-standard files in the file map.
+- Offline checks: `python -m py_compile` and `just lint` / `just check`.
+
+### Out of scope & handoff
+
+- Running the scripts, or any call to the Raindrop API. Axel runs those.
+- Opening `.env`, or copying a token into git.
+- Other repositories. Do not edit agent-platform from this tree. The public handoff belongs in that repository. Do not write it from here.
+- Commands against hosts, devices, VMs, or containers.
+
 ### Routing
 
 - **Grok Build (cloud agents):** pure repo work needing no LAN access, delivered as a PR (`exec:grok-build`).
