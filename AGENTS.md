@@ -27,6 +27,13 @@ Live-infra rule (Axel, 2026-11-13): this agent works on repo files only. Never r
 - Other repositories. Do not edit agent-platform from this tree. The public handoff belongs in that repository. Do not write it from here.
 - Commands against hosts, devices, VMs, or containers.
 
+
+### Routing
+
+- **Grok Build (cloud agents):** pure repo work needing no LAN access, delivered as a PR (`exec:grok-build`).
+- **Herdr on `haumea`:** anything touching hosts, VMs, Home Assistant, NAS, or LAN-only services (`exec:herdr-raindrop-mcp-scripts`).
+- **Shared rulebook:** [`grok-bot-stack/docs/agent-rules.md`](https://github.com/axelquack/grok-bot-stack/blob/master/docs/agent-rules.md) (hard limits mirrored in `.grok/config.toml`).
+
 ## Start here
 
 Read in this order:
