@@ -17,6 +17,18 @@ Use one heading per change: `## YYYY-MM-DD — title`. Under it, keep only the s
 
 This file is the public record. There was no earlier changelog in the tree. Older notes below are taken from the commit subjects. They do not repeat example identifiers.
 
+## 2026-12-29 — Shared agent rulebook and permission guard
+
+### Added
+
+- [`.grok/config.toml`](.grok/config.toml): `[permission] deny` rules mirroring the shared hard limits (power actions, smart plugs, force-push, and reading `.env`).
+
+### Changed
+
+- [`AGENTS.md`](AGENTS.md): added `### Routing` under `## Role` with the network-reach split and link to [`grok-bot-stack/docs/agent-rules.md`](https://github.com/axelquack/grok-bot-stack/blob/master/docs/agent-rules.md).
+
+**Why:** Axel approved unifying Grok Build, Grok Bot, and Herdr rules on 2026-12-29.
+
 ## 2026-11-24 - Changelog house style
 
 ### Changed
